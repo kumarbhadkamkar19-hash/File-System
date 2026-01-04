@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>File</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+<div class="container mt-4">
+  <div class="row">
+
+    <!-- UPDATE FILE -->
+    <div class="col-md-5">
+      <form method="post" class="card p-3 shadow">
+        <h4>Edit File</h4>
+
+        <label class="form-label">Filename</label>
+        <input
+          type="text"
+          class="form-control"
+          value="<%= filename %>"
+          readonly
+        />
+
+        <label class="form-label mt-2">Data</label>
+        <textarea name="data" rows="12" class="form-control"><%= file_data %></textarea>
+
+        <button class="btn btn-warning mt-3">Update</button>
+      </form>
+
+      <!-- DELETE BUTTON -->
+      <form
+        method="post"
+        action="/file/delete/<%= filename %>"
+        onsubmit="return confirm('Are you sure you want to delete this file?')"
+        class="mt-2"
+      >
+        <button class="btn btn-danger w-100">Delete</button>
+      </form>
+    </div>
+
+    <!-- FILE PREVIEW -->
+    <div class="col-md-7">
+      <div class="card p-3 shadow">
+        <a href="/" class="btn btn-sm btn-primary mb-2">Back</a>
+
+        <h5><%= filename %></h5>
+
+        <% if (file_data) { %>
+          <pre class="bg-light p-2"><%= file_data %></pre>
+        <% } else { %>
+          <div class="alert alert-danger">File is empty</div>
+        <% } %>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
